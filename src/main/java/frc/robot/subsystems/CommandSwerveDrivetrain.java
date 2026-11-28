@@ -87,7 +87,11 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
 
     public CommandSwerveDrivetrain(SwerveDrivetrainConstants drivetrainConstants,
         SwerveModuleConstants<?, ?, ?>... modules) {
-        super(drivetrainConstants, kOdometryUpdateFrequencyHz, SwerveConfigOverrides.apply(modules));
+        super(
+            drivetrainConstants,
+            kOdometryUpdateFrequencyHz,
+            SwerveConfigOverrides.apply(
+              MapleSimSwerveDrivetrain.regulateModuleConstantsForSimulation(modules)));
 
         pitchSignal = getPigeon2().getPitch();
         rollSignal = getPigeon2().getRoll();
